@@ -1,6 +1,16 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  OnInit,
+} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+
 import { UsersService } from '../users.service';
 
+/*
 @Component({
   selector: 'app-user-tasks',
   standalone: true,
@@ -9,13 +19,44 @@ import { UsersService } from '../users.service';
 })
 export class UserTasksComponent {
   userId = input.required<string>();
-
+  
   private userService = inject(UsersService);
-
+  
   userName = computed(
     () =>
-      this.userService.users.find((u) => {
-        return u.id === this.userId();
-      })?.name,
-  );
+    this.userService.users.find((u) => {
+    return u.id === this.userId();
+    })?.name,
+    );
+}
+*/
+
+@Component({
+  selector: 'app-user-tasks',
+  standalone: true,
+  templateUrl: './user-tasks.component.html',
+  styleUrl: './user-tasks.component.css',
+})
+export class UserTasksComponent implements OnInit {
+  userName = '';
+
+  private userService = inject(UsersService);
+  private activatedRoute = inject(ActivatedRoute);
+
+  private destroyRef = inject(DestroyRef);
+
+  ngOnInit() {
+    console.log(this.activatedRoute);
+    const subscription = this.activatedRoute.paramMap.subscribe({
+      next: (paramMap) => {
+        this.userName =
+          this.userService.users.find((u) => u.id === paramMap.get('userId'))
+            ?.name || '';
+      },
+    });
+
+    this.destroyRef.onDestroy(() => {
+      subscription.unsubscribe();
+    });
+  }
 }

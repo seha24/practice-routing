@@ -9,6 +9,7 @@ export const routes: Routes = [
     path: '', //http://localhost:4200
     component: NoTaskComponent,
   },
+
   // {
   //   path: 'tasks', //http://localhost:4200/tasks
   //   component: TasksComponent,
