@@ -47,6 +47,7 @@ export class UserTasksComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   ngOnInit() {
+    // console.log(this.activatedRoute.snapshot.paramMap);
     console.log(this.activatedRoute);
     const subscription = this.activatedRoute.paramMap.subscribe({
       next: (paramMap) => {
