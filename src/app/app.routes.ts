@@ -6,6 +6,7 @@ import { NoTaskComponent } from './tasks/no-task/no-task.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 
 import {
+  resolveTitle,
   resolveUserName,
   UserTasksComponent,
 } from './users/user-tasks/user-tasks.component';
@@ -18,16 +19,22 @@ export const routes: Routes = [
     // redirectTo: 'users/u1',
     // pathMatch: 'full',
     // pathMatch: 'prefix',
+
+    title: 'no task selected',
   },
 
   {
     path: 'users/:userId', //http://localhost:4200/users/<uid>
     component: UserTasksComponent,
     children: userRoutes,
+
     data: { message: 'Hello' },
+
     resolve: {
       userName: resolveUserName,
     },
+
+    title: resolveTitle,
   },
 
   {
