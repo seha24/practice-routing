@@ -31,6 +31,7 @@ export class UserTasksComponent {
 }
 */
 
+/*
 @Component({
   selector: 'app-user-tasks',
   standalone: true,
@@ -48,6 +49,43 @@ export class UserTasksComponent implements OnInit {
 
   ngOnInit() {
     // console.log(this.activatedRoute.snapshot.paramMap);
+    console.log(this.activatedRoute);
+    const subscription = this.activatedRoute.paramMap.subscribe({
+      next: (paramMap) => {
+        this.userName =
+          this.userService.users.find((u) => u.id === paramMap.get('userId'))
+            ?.name || '';
+      },
+    });
+
+    this.destroyRef.onDestroy(() => {
+      subscription.unsubscribe();
+    });
+  }
+}
+*/
+
+@Component({
+  selector: 'app-user-tasks',
+  standalone: true,
+  templateUrl: './user-tasks.component.html',
+  styleUrl: './user-tasks.component.css',
+  imports: [RouterOutlet, RouterLink],
+})
+export class UserTasksComponent implements OnInit {
+  userName = '';
+
+  message = input.required<string>();
+
+  private userService = inject(UsersService);
+  private activatedRoute = inject(ActivatedRoute);
+
+  private destroyRef = inject(DestroyRef);
+
+  ngOnInit() {
+    console.log('Static data from a route:', this.message());
+
+    //
     console.log(this.activatedRoute);
     const subscription = this.activatedRoute.paramMap.subscribe({
       next: (paramMap) => {

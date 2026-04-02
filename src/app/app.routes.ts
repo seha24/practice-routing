@@ -20,6 +20,7 @@ export const routes: Routes = [
     path: 'users/:userId', //http://localhost:4200/users/<uid>
     component: UserTasksComponent,
     children: userRoutes,
+    data: { message: 'Hello' },
   },
 
   {
