@@ -6,7 +6,14 @@ import {
   input,
   OnInit,
 } from '@angular/core';
-import { ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
+import {
+  ActivatedRoute,
+  RouterOutlet,
+  RouterLink,
+  ResolveFn,
+  ActivatedRouteSnapshot,
+  RouterStateSnapshot,
+} from '@angular/router';
 
 import { UsersService } from '../users.service';
 
@@ -65,6 +72,7 @@ export class UserTasksComponent implements OnInit {
 }
 */
 
+/*
 @Component({
   selector: 'app-user-tasks',
   standalone: true,
@@ -100,3 +108,29 @@ export class UserTasksComponent implements OnInit {
     });
   }
 }
+*/
+
+@Component({
+  selector: 'app-user-tasks',
+  standalone: true,
+  templateUrl: './user-tasks.component.html',
+  styleUrl: './user-tasks.component.css',
+  imports: [RouterOutlet, RouterLink],
+})
+export class UserTasksComponent {
+  message = input.required<string>();
+  userName = input.required<string>();
+}
+
+export const resolveUserName: ResolveFn<string> = (
+  activatedRoute: ActivatedRouteSnapshot,
+  routerState: RouterStateSnapshot,
+) => {
+  const usersService = inject(UsersService);
+  const userName =
+    usersService.users.find(
+      (u) => u.id === activatedRoute.paramMap.get('userId'),
+    )?.name || '';
+
+  return userName;
+};
