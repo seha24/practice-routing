@@ -137,6 +137,7 @@ export const resolveUserName: ResolveFn<string> = (
 };
 */
 
+/*
 @Component({
   selector: 'app-user-tasks',
   standalone: true,
@@ -157,6 +158,36 @@ export class UserTasksComponent implements OnInit {
       },
     });
   }
+}
+
+export const resolveUserName: ResolveFn<string> = (
+  activatedRoute: ActivatedRouteSnapshot,
+  routerState: RouterStateSnapshot,
+) => {
+  const usersService = inject(UsersService);
+  const userName =
+    usersService.users.find(
+      (u) => u.id === activatedRoute.paramMap.get('userId'),
+    )?.name || '';
+
+  return userName;
+};
+*/
+/*--------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------*/
+
+@Component({
+  selector: 'app-user-tasks',
+  standalone: true,
+  templateUrl: './user-tasks.component.html',
+  styleUrl: './user-tasks.component.css',
+  imports: [RouterOutlet, RouterLink],
+})
+export class UserTasksComponent {
+  message = input.required<string>();
+  userName = input.required<string>();
 }
 
 export const resolveUserName: ResolveFn<string> = (
