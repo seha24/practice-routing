@@ -13,9 +13,13 @@ import { TasksService } from '../tasks.service';
 })
 export class NewTaskComponent {
   userId = input.required<string>();
+
   enteredTitle = signal('');
   enteredSummary = signal('');
   enteredDate = signal('');
+
+  submitted = false;
+
   private tasksService = inject(TasksService);
 
   private router = inject(Router);
@@ -30,6 +34,8 @@ export class NewTaskComponent {
       this.userId(),
     );
 
+    this.submitted = true;
+
     this.router.navigate(['/users', this.userId(), 'tasks'], {
       replaceUrl: true,
     });
@@ -39,6 +45,10 @@ export class NewTaskComponent {
 export const canLeaveEditedPage: CanDeactivateFn<NewTaskComponent> = (
   component,
 ) => {
+  if (component.submitted) {
+    return true;
+  }
+
   if (
     component.enteredDate() ||
     component.enteredSummary() ||
