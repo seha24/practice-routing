@@ -1,5 +1,5 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { CanDeactivateFn, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { TasksService } from '../tasks.service';
@@ -35,3 +35,17 @@ export class NewTaskComponent {
     });
   }
 }
+
+export const canLeaveEditedPage: CanDeactivateFn<NewTaskComponent> = (
+  component,
+) => {
+  if (
+    component.enteredDate() ||
+    component.enteredSummary() ||
+    component.enteredTitle()
+  ) {
+    return window.confirm('Do you really want to leave');
+  }
+
+  return true;
+};
